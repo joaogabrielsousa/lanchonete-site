@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
 * {
     --color-primary: #000;
     --color-secondary: #fff;
@@ -7,13 +10,19 @@
     padding: 0;
 
     font-family: Arial, Helvetica, sans-serif;
+
+    box-sizing: border-box;
 }
 
 body {
     background: var(--color-primary);
     color: var(--color-secondary);
 }
-
+button{
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
 img {
     width: 100%;
 
@@ -23,15 +32,12 @@ li {
     list-style: none;
 }
 
-.display-none {
-    display: none;
-}
 
 /* === HEADER === */
 .container-header {
     height: 55px;
     width: 100%;
-    padding: 0 10px;
+    padding: 0px;
     background: var(--color-primary);
     z-index: 1003;
     position: fixed;
@@ -124,7 +130,7 @@ li {
     color: var(--color-quarta);
 }
 
-/* === CATEGORIA/CARDAPIO  === */
+/* === CATEGORIA  === */
 .container-txt {
     display: flex;
     flex-direction: column;
@@ -165,13 +171,13 @@ li {
     text-transform: uppercase;
     text-align: center;
 
-    padding: 10px;
+    padding: 0 10px;
+    margin: 20px 0;
     width: 110px;
     height: 40px;
 
-    border-radius: 20px 20px 0 0;
+    border-radius: 20px;
     border: 1px solid var(--color-quarta);
-    border-bottom: none;
 }
 
 .container-categoria button:hover {
@@ -193,31 +199,139 @@ section.section-catalago {
     padding: 20px 0;
 
     border-top: 1px solid var(--color-quarta);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:5px;
 }
 
 .container-menu div.catalago {
-    display: flex;
-    flex-direction: row;
+    max-height: 20%;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
 
-    margin: 10px;
-    padding: 10px 5px;
+    margin: 0;
+    padding: 10px 10px;
+    width: 100%;
     background: rgba(255, 255, 255, 0.08);
 
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 15px;
-
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .img-catalago {
-    width: 100px;
+    width: 100%;
+    max-width: 120px;
     border-radius: 10px;
 }
 
-div.info-catalago {
+div.info-produto {
+    align-self:center;
+    justify-self:start;
+
+    height: 90%;
+    margin: 0 8px;
+
     display: flex;
     flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
     gap: 5px;
-    margin: 0 8px;
+    
+}
+.info-produto p.txt-ingredientes{
+    display: none;
+}
+.value-button {
+    align-self:center;
+    justify-self: center;
+
+    width: 30%;
+    height: 90%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+.btn-addCart{
+    background: var(--color-quarta);
+    width: 65px;
+    height: 35px;
+
+    border-radius: 10px;
+}
+.btn-addCart img{
+    width: 20px;
+
+    filter: invert(100%);
+}
+/* ==== MODAL INFOS ==== */
+.container-modalInfo{
+    height: 100%;
+    position: fixed;
+    z-index: 1004;
+    inset: 0;
+
+
+    background: rgba(0, 0, 0, 0.509);
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.modal-info{
+    background: url(../../src/images/bg-cardapio-mobile.jfif);
+    width: 100%;
+    padding: 15px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    color: white;
+    text-align: center;
+    
+    border-radius: 12px 12px 0 0;
+}
+.modal-info > .btn-closeModal{
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.modal-info > .btn-closeModal img{
+    width: 10%;
+}
+.header-modalInfo{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-info > p{
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.bar-style{
+    width: 70%;
+    height: 2px;
+
+    background: var(--color-quarta);
+}
+.info-ingredientes p{
+    font-weight: 400;
+    margin: 0 0 15px 0;
+}
+
+.container-modalInfo > button.btn-compras img {
+    filter: invert(100%);
+    width: 8%;
 }
 
 /* ==== MODAL CART ==== */
@@ -230,6 +344,7 @@ div.container-modalCart {
 
 
     background: rgba(0, 0, 0, 0.601);
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -238,81 +353,144 @@ div.container-modalCart {
 }
 
 .container-modalCart div.modal-cart {
-    height: 75vh;
-    width: 85vw;
-    padding: 20px 20px 0 20px;
+    height: 65vh;
+    width: 100%;
+    margin: 44px 0 0 0;
 
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 2fr 1fr;
-    align-items: center; 
-    justify-items: center;
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
 
     overflow-y: auto;
     overflow-x: hidden;
 
-    background: white;
-    color: black;
+    background: var(--color-primary);
+    color: var(--color-secondary);
 
-    border-radius: 15px;
+    border-radius: 15px 15px 0 0;
 }
 
-.modal-cart div.header-modal{
+.modal-cart div.header-modal {
     width: 90%;
-    padding: 0 0 5px 0;
+    padding: 20px 0 10px 0;
 
     display: flex;
-    flex-direction: row;  
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 10px;
 
-    border-bottom: 1px solid var(--color-primary);
+    border-bottom: 1px solid var(--color-secondary);
 }
-div.icones-modal i.icone-cart{
+div.icones-modal i.icone-cart {
     height: 60px;
     width: 60px;
 
 }
-.modal-cart div.cart{
+
+.modal-cart > div.cart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.card{
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px; 
-
-}
-
-div.cart .produto{
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-
-    padding: 0 0 20px 0;
 
     border-bottom: 1px solid black;
+    padding: 0 0 5px 0;
 }
-.produto img.img-produto{
+.card > .produto {
+    width: 89%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    padding: 15px 0;
+}
+.produto img.img-produto {
     width: 80px;
     border-radius: 15px;
 
-} .produto .txt-produto{
+}
+.about-produto {
+    width: 120px;
+    height: 90%;
+
     display: flex;
     flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
 }
+.value-more{
+    height: 90%;
 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+button.btn-remove{
+    width: 25px;
+    border-radius: 10px;
+
+}
+.quantidade{
+    width: 80px;
+    height:30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    border-radius: 10px;
+    border: 1px solid gray;
+
+}
+.bottom-cart{
+    width: 100%;
+    background: var(--color-primary);
+}
+.card-total{
+    margin: 10px auto;
+    padding: 10px;
+    width: 80%;
+    background: var(--color-primary);
+    border: 1px solid var(--color-secondary);
+    border-radius: 15px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.card-total > span.valor-total{
+    font-size: large;
+    color: var(--color-quarta);
+
+    justify-self: end;
+}
 button.btn-compras {
-    background: #ff0000;
+    background: var(--color-quarta);
+    color: var(--color-secondary);
     height: 40px;
-    width: 200%;
+    width: 100%;
 
-    align-self:flex-end;
+    border-radius: 0 0 15px 15px;
     text-align: center;
-    
-}
 
-/* = BUTTON CART = */
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}   
+button.btn-compras > img.btn-cart{
+    width: 8%;
+    margin: 0 3px;
+}
+/* ===== BUTTON CART ===== */
 .container-btnCart {
     width: 60px;
     height: 60px;
@@ -336,4 +514,8 @@ button.btn-compras {
     width: 35px;
     height: 35px;
 
+}
+
+.display-none {
+    display: none;
 }

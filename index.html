@@ -40,7 +40,7 @@
             </div>
         </section>
     </header>
-    <main class="display-">
+    <main class="">
         <section class="section-hero">
             <!-- hero -->
             <div>
@@ -59,40 +59,38 @@
                     <h3 class="txt-cardapio">
                         faça seu pedido
                     </h3>
-                    <div class="bar">
-
-                    </div>
+                    <div class="bar"></div>
                     <h3 class="txt-cardapio">
                         CARDÁPIO
                     </h3>
                 </div>
                 <!-- categorias -->
                 <div class="container-categoria">
-                    <button class="btn-categoria btn-select">
+                    <button class="btn-select" id="btn.categoriaAll">
                         Todos
                     </button>
-                    <button class="">
+                    <button class="" id="btn.categoria1">
                         Hambuguer
                     </button>
-                    <button class="">
+                    <button class="" id="btn.categoria2">
                         Batatas
                     </button>
-                    <button class="">
+                    <button class="" id="btn.categoria3">
                         Promos
                     </button>
-                    <button class="">
+                    <button class="" id="btn.categoria4">
                         Bebidas
                     </button>
                 </div>
             </div>
             <div>
                 <div class="container-menu">
-                    <div class="catalago">
+                    <div class="catalago" id="hamburguer">
                         <picture>
-                            <img src="src/images/cardapio/humbuguer-simples.jfif" alt="hamburguer simples"
+                            <img src="src/images/cardapio/hamburguer-simples.jfif" alt="hamburguer simples"
                                 class="img-catalago">
                         </picture>
-                        <div class="info-catalago">
+                        <div class="info-produto">
                             <h4>
                                 Hambúrguer Simples
                             </h4>
@@ -100,117 +98,151 @@
                                 <!-- description -->
                                 Pão, Carne, Mussarela, Presunto, Tomate, Alface.
                             </p>
+                            <p>
+                                clique para ver
+                            </p>
                         </div>
-                        <div class="txt-preco">
+                        <div class="value-button">
                             <h4>
                                 R$10
                             </h4>
+                            <button class="btn-addCart btn-add-cart" data-id="1">
+
+                                <img src="src/images/buttons/shopping-cart-plus.svg" alt="">
+                            </button>
                         </div>
                     </div>
-                    <div class="catalago">
+                    <div class="catalago" id="hamburguer2">
                         <picture>
                             <img src="src/images/cardapio/hamburguer-x-bacon.jfif" alt="hamburguer x-bacon"
                                 class="img-catalago">
                         </picture>
-                        <div class="info-catalago">
+                        <div class="info-produto">
                             <h4>
                                 Hambúrguer X-bacon
                             </h4>
-                            <p>
+                            <p class="txt-ingredientes">
                                 <!-- description -->
                                 Pão, Carne, Mussarela, Presunto, Calabresa, Bacon, Tomate, Alface.
                             </p>
+                            <p>
+                                clique para ver
+                            </p>
                         </div>
-                        <div class="txt-preco">
+                        <div class="value-button">
                             <h4>
                                 R$15
                             </h4>
+                            <button class="btn-addCart btn-add-cart" data-id="2">
+                                <img src="src/images/buttons/shopping-cart-plus.svg" alt="">
+                            </button>
                         </div>
                     </div>
-                    <div class="catalago">
+                    <div class="catalago" id="hamburguer3">
                         <picture>
                             <img src="src/images/cardapio/hamburguer-x-tudo.jfif" alt="hamburguer X-Tudo"
                                 class="img-catalago">
                         </picture>
-                        <div class="info-catalago">
+                        <div class="info-produto">
                             <h4>
                                 Hambúrguer X-Tudo
                             </h4>
-                            <p>
+                            <p class="txt-ingredientes">
                                 <!-- description -->
                                 Pão, Carne, Mussarela, Presunto, Calabresa, Bacon, Ovo, Tomate, Alface.
                             </p>
+                            <p>
+                                clique para ver
+                            </p>
                         </div>
-                        <div class="txt-preco">
+                        <div class="value-button">
                             <h4>
                                 R$17
                             </h4>
+                            <button class="btn-addCart btn-add-cart" data-id="3">
+                                <img src="src/images/buttons/shopping-cart-plus.svg" alt="">
+                            </button>
                         </div>
                     </div>
-                    <div class="catalago">
+                    <div class="catalago" id="batata1">
                         <picture>
                             <img src="src/images/cardapio/batata-frita-simples.jfif" alt="batata simples"
                                 class="img-catalago">
                         </picture>
-                        <div class="info-catalago">
+                        <div class="info-produto">
                             <h4>
                                 Batata Frita
                             </h4>
-                            <p>
+                            <p class="txt-ingredientes">
                                 <!-- description -->
                                 Batata Frita Simples, Tamanho Pequeno
                             </p>
+                            <p>
+                                clique para ver
+                            </p>
                         </div>
-                        <div class="txt-preco">
+                        <div class="value-button">
                             <h4>
                                 R$15
                             </h4>
+                            <button class="btn-addCart btn-add-cart" data-id="4">
+                                <img src="src/images/buttons/shopping-cart-plus.svg" alt="">
+                            </button>
                         </div>
                     </div>
-                    <div class="catalago">
+                    <div class="catalago" id="batata2">
                         <picture>
                             <img src="src/images/cardapio/batata-frita-calabresa.jfif" alt="batata com calabresa"
                                 class="img-catalago">
                         </picture>
-                        <div class="info-catalago">
+                        <div class="info-produto">
                             <h4>
                                 Batata Frita C. Calabresa
                             </h4>
-                            <p>
+                            <p class="txt-ingredientes">
                                 <!-- description -->
                                 Batata Frita, Calabresa, Tamanho Médio
                             </p>
+                            <p>
+                                clique para ver
+                            </p>
                         </div>
-                        <div class="txt-preco">
+                        <div class="value-button">
                             <h4>
                                 R$20
                             </h4>
+                            <button class="btn-addCart btn-add-cart" data-id="5">
+                                <img src="src/images/buttons/shopping-cart-plus.svg" alt="">
+                            </button>
                         </div>
                     </div>
-                    <div class="catalago">
+                    <div class="catalago" id="batata3">
                         <picture>
                             <img src="src/images/cardapio/batata-frita-completa.jfif" alt="batata completa"
                                 class="img-catalago">
                         </picture>
-                        <div class="info-catalago">
+                        <div class="info-produto">
                             <h4>
                                 Batata Frita Completa
                             </h4>
-                            <p>
+                            <p class="txt-ingredientes">
                                 <!-- description -->
                                 Batata Frita, Calabresa, Cheddar, Catupiry, Tamanho G.
                             </p>
+                            <p>
+                                clique para ver
+                            </p>
                         </div>
-                        <div class="txt-preco">
+                        <div class="value-button">
                             <h4>
                                 R$40
                             </h4>
+                            <button class="btn-addCart btn-add-cart" data-id="6">
+                                <img src="src/images/buttons/shopping-cart-plus.svg" alt="">
+                            </button>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-cart">
-
             </div>
         </section>
 
@@ -222,13 +254,45 @@
             </section>
         </div>
     </footer>
-    <!-- MODAL -->
-    <div class="display-none container-modalCart">
+    <!-- MODAL INFO -->
+    <div class="container-modalInfo" id="modalInfo">
+        <div class="modal-info" id="produtoInfo">
+            <button class="btn-closeModal" id="btn-closeModalInfo">
+                <img src="src/images/buttons/chevron-left.svg" alt="">
+            </button>
+            <div class="header-modalInfo">
+                <h4>
+                    Hambúrguer Simples
+                </h4>
+            </div>
+            <picture>
+                <img src="src/images/cardapio/humbuguer-simples.jfif" alt="hamburguer simples" class="img-catalago">
+            </picture>
+            <p>
+                ingredientes
+            </p>
+            <div class="bar-style">
+            </div>
+            <div class="info-ingredientes">
+                <p class="txt-ingredientes">
+                    <!-- description -->
+                    Pão, Carne, Mussarela, Presunto, Tomate, Alface.
+                </p>
+            </div>
+            <h4 class="txt-preco">
+                R$10
+            </h4>
+        </div>
+        <button class="btn-compras" id="btn-buyCart">
+            <img src="src/images/buttons/shopping-cart-plus.svg" class="btn-cart"></img>
+        </button>
+    </div>
+    <!-- MODAL CART -->
+    <div id="modalCart" class="container-modalCart">
 
         <div class="modal-cart">
-            
+
             <div class="header-modal">
-                
                 <div class="icones-modal">
                     <i data-lucide="shopping-cart" class="icone-cart"></i>
                 </div>
@@ -238,90 +302,36 @@
                     </h3>
                     <P>Confira seus itens abaixo:</P>
                 </div>
+                <button class="btn-closeModal" id="btnCloseCart">
+                    <img src="src/images/buttons/x.svg" alt="" class="">
+                </button>
+
             </div>
 
-            <div class="cart">
+            <div class="cart" id="cart">
                 <!-- PRODUTOS -->
-                <div class="produto">
-                        
-                    <img src="src/images/cardapio/humbuguer-simples.jfif" alt="hamburguer simples"
-                    class="img-produto">
-                    
-                    <div class="txt-produto">
-                        <h4>
-                            Hambúrguer Simples
-                        </h4>
-                        <p class="txt-ingredientes">
-                            <!-- description -->
-                            Pão, Carne, Mussarela, Presunto, Tomate, Alface.
-                        </p>
-                    </div>
-                    <div class="txt-preco">
-                        <h4>
-                            R$10
-                        </h4>
-                    </div>
-                </div>
-
-                <!-- PRODUTO 2 -->
-                <div class="produto">
-                        
-                    <img src="src/images/cardapio/humbuguer-simples.jfif" alt="hamburguer simples"
-                    class="img-produto">
-                    
-                    <div class="txt-produto">
-                        <h4>
-                            Hambúrguer Simples
-                        </h4>
-                        <p class="txt-ingredientes">
-                            <!-- description -->
-                            Pão, Carne, Mussarela, Presunto, Tomate, Alface.
-                        </p>
-                    </div>
-                    <div class="txt-preco">
-                        <h4>
-                            R$10
-                        </h4>
-                    </div>
-                </div>
-
-                <!-- PRODUTO 3 -->
-                <div class="produto">
-                        
-                    <img src="src/images/cardapio/humbuguer-simples.jfif" alt="hamburguer simples"
-                    class="img-produto">
-                    
-                    <div class="txt-produto">
-                        <h4>
-                            Hambúrguer Simples
-                        </h4>
-                        <p class="txt-ingredientes">
-                            <!-- description -->
-                            Pão, Carne, Mussarela, Presunto, Tomate, Alface.
-                        </p>
-                    </div>
-                    <div class="txt-preco">
-                        <h4>
-                            R$10
-                        </h4>
-                    </div>
-                </div>
-                
             </div>
 
-            <button class="btn-compras">
-                <i data-lucide="shopping-cart" class="btn-cart"></i>
+        </div>
+        <div class="bottom-cart">
+            <div class="card-total" id="card-total">
+                <h3>Total:</h2>
+                <span class="valor-total">R$ 00</span>
+            </div>
+            <button class="btn-compras" id="btn-buyCart">
+                <img src="src/images/buttons/credit-card.svg" class="btn-cart"></img>
+                <p>Finalizar Pedido</p>
             </button>
         </div>
     </div>
-
-    <button class="container-btnCart">
+    <button id="btn-cart1" class="container-btnCart">
         <i data-lucide="shopping-cart" class="btn-cart"></i>
     </button>
 
     <!-- Script das Funcionabilidades -->
     <script src="assets/js/funcionalibidades.js"></script>
-    <script src="assets/js/compras.js"></script>
+    <script src="assets/js/cart.js"></script>
+    <script src="assets/js/produtos.js"></script>
 
     <!-- Script dos Icones -->
     <script src="https://unpkg.com/lucide@latest"></script>
