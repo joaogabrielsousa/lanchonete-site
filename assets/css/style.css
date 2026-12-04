@@ -466,6 +466,7 @@ button.btn-remove{
 }
 .card-total > span.valor-total{
     font-size: large;
+    font-weight: 750;
     color: var(--color-quarta);
 
     justify-self: end;
