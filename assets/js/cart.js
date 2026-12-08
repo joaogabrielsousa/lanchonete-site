@@ -2,7 +2,7 @@ var btnAddCart = document.querySelectorAll('.btn-add-cart');
 var btnRemoveProduto = document.querySelectorAll('.remove-product');
 var cartProduct = document.getElementById('cart');
 var valorTotalHtml = document.getElementById('card-total')
-var btnFinalizarCompra = document.getElementById('btn-finalizarPedido')
+var btnFinalizarPedido = document.getElementById('btn-finalizarPedido')
 
 var cart = [];
 var valorTotal = 0;
@@ -63,7 +63,7 @@ btnAddCart.forEach(button => {
             cart.push(produto);
             valorTotal = valorTotal + produto.price
         }
-
+        console.log(cart)
         renderCart();
     })
 });
@@ -93,17 +93,16 @@ cartProduct.addEventListener('click', (event) => {
 
     renderCart();
 });
-btnFinalizarCompra.addEventListener('click', () => {
-    var numero = 5521992747081;
-    var mensagem = `
-        Gostaria de fazer um pedido \n\n
-        `
-    cart.forEach(produto => {
+btnFinalizarPedido.addEventListener('click', () => {
+    console.log('clicou')
+    const numero = '5521992747081';
+    let mensagem = `Gostaria de fazer um pedido \n\n`;
+    cart.forEach((produto) => {
         mensagem += `${produto.quantidade}x ${produto.name}\n`;
     });
 
     mensagem += `\nTotal: R$ ${valorTotal}`;
     const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
 
-    window.open(url, '_blank', 'noopener', 'noreferrer');
+    window.open(url, '_blank');
 });
