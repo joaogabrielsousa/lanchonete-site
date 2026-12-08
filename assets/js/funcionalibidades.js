@@ -11,7 +11,7 @@ var btnCloseInfo = document.getElementById('btn-closeModalInfo');
 var modalCart = document.getElementById('modalCart');
 var btnCart = document.getElementById('btn-cart1');
 var btnCloseCart = document.getElementById('btnCloseCart');
-var btnBuyCart = document.getElementById('btn-buyCart');
+
 
 btnCloseInfo.addEventListener("click", () => {
     modalInfo.style.display = 'none';

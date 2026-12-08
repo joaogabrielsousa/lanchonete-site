@@ -1,18 +1,14 @@
-var phoneNumber = 21992747081;
-var mensagemProgramada = `
-Pedido
-
-`
 var btnAddCart = document.querySelectorAll('.btn-add-cart');
 var btnRemoveProduto = document.querySelectorAll('.remove-product');
 var cartProduct = document.getElementById('cart');
 var valorTotalHtml = document.getElementById('card-total')
+var btnFinalizarCompra = document.getElementById('btn-finalizarPedido')
 
 var cart = [];
 var valorTotal = 0;
 
-function renderCart(){
-    cartProduct.innerHTML =''
+function renderCart() {
+    cartProduct.innerHTML = ''
     for (let index = 0; index < cart.length; index++) {
         const produto = cart[index];
         cartProduct.innerHTML += `
@@ -37,17 +33,17 @@ function renderCart(){
                                 </div>
                             </div>
                             <div class="value-more">
-                                <h4>
-                                    R$${produto.price}
-                                </h4>
-                                <button class="btn-remove remove-product"
-                                data-id="${produto.id}">
-                                    <img src="src/images/buttons/trash.svg" alt="">
-                                </button>
+                            <h4>
+                            R$${produto.price}
+                            </h4>
+                            <button class="btn-remove remove-product"
+                            data-id="${produto.id}">
+                            <img src="src/images/buttons/trash.svg" alt="">
+                            </button>
                             </div>
-                        </div>
-                    </div>
-            `
+                            </div>
+                            </div>
+                            `
     }
 
     valorTotalHtml.innerHTML = `R$ ${valorTotal}`
@@ -63,37 +59,51 @@ btnAddCart.forEach(button => {
         const verificação = cart.find(item => item.id === idProduto)
         if (produto === verificação) {
             window.alert(`você já adicionou este item ao carrinho`)
-        } else{
+        } else {
             cart.push(produto);
             valorTotal = valorTotal + produto.price
         }
-        
+
         renderCart();
     })
 });
 
 cartProduct.addEventListener('click', (event) => {
     const button = event.target.closest('button');
-    const idProduto = Number(button.dataset.id); 
+    const idProduto = Number(button.dataset.id);
     const produto = cart.find(item => item.id === idProduto)
     const quantidade = produto.quantidade;
-    
+
     if (!button) return;
 
-    if(button.classList.contains('remove-product')) {
+    if (button.classList.contains('remove-product')) {
         valorTotal = valorTotal - produto.price
         cart = cart.filter(item => item.id !== idProduto);
 
-    }else if(button.classList.contains('mais-quantidade')){
+    } else if (button.classList.contains('mais-quantidade')) {
         /* aumenta a quantidade de produto */
         produto.quantidade++
         valorTotal = valorTotal + produto.price
-    }else if(button.classList.contains('menos-quantidade')){
-        if (produto.quantidade > 1){
+    } else if (button.classList.contains('menos-quantidade')) {
+        if (produto.quantidade > 1) {
             produto.quantidade--
             valorTotal = valorTotal - produto.price
         }
     }
 
     renderCart();
+});
+btnFinalizarCompra.addEventListener('click', () => {
+    var numero = 5521992747081;
+    var mensagem = `
+        Gostaria de fazer um pedido \n\n
+        `
+    cart.forEach(produto => {
+        mensagem += `${produto.quantidade}x ${produto.name}\n`;
+    });
+
+    mensagem += `\nTotal: R$ ${valorTotal}`;
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+    window.open(url, '_blank', 'noopener', 'noreferrer');
 });
