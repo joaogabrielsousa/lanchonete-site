@@ -192,7 +192,7 @@ section.section-catalago {
     height: 78vh;
 }
 
-/* MENU/CARDAPIO */
+/* CATALAGO/CARDAPIO */
 .container-menu {
     background: url(../../src/images/bg-cardapio-mobile.jfif);
     background-size: 110%;
@@ -206,8 +206,8 @@ section.section-catalago {
     gap:5px;
 }
 
-.container-menu div.catalago {
-    max-height: 20%;
+.container-menu > div.catalago {
+    height: 18vh;
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
 
@@ -221,7 +221,7 @@ section.section-catalago {
 
 .img-catalago {
     width: 100%;
-    max-width: 120px;
+    max-width: 80px;
     border-radius: 10px;
 }
 
@@ -239,8 +239,12 @@ div.info-produto {
     gap: 5px;
     
 }
-.info-produto p.txt-ingredientes{
+.info-produto > p.txt-ingredientes{
     display: none;
+}
+.btn-moreInfo > p{
+    color: var(--color-secondary);
+    text-transform: capitalize;
 }
 .value-button {
     align-self:center;
@@ -306,7 +310,7 @@ div.info-produto {
     align-items: flex-start;
     justify-content: flex-start;
 }
-.modal-info > .btn-closeModal img{
+.modal-info .btn-closeModal img{
     width: 10%;
 }
 .header-modalInfo{
@@ -314,7 +318,14 @@ div.info-produto {
     align-items: center;
     justify-content: center;
 }
-.modal-info > p{
+.modal-info > #produtoInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.modal-info p{
     text-transform: uppercase;
     font-weight: 700;
 }
@@ -328,8 +339,23 @@ div.info-produto {
     font-weight: 400;
     margin: 0 0 15px 0;
 }
+.container-modalInfo button.btn-compras{
+    background: var(--color-quarta);
+    color: var(--color-secondary);
+    height: 40px;
+    width: 100%;
 
-.container-modalInfo > button.btn-compras img {
+    border-radius: 15px;
+    text-align: center;
+
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.container-modalInfo button.btn-compras > img {
     filter: invert(100%);
     width: 8%;
 }
@@ -471,7 +497,7 @@ button.btn-remove{
 
     justify-self: end;
 }
-button.btn-compras {
+.bottom-cart > button.btn-compras {
     background: var(--color-quarta);
     color: var(--color-secondary);
     height: 40px;

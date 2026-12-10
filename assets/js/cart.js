@@ -1,4 +1,7 @@
 var btnAddCart = document.querySelectorAll('.btn-add-cart');
+var modalCart = document.getElementById('modalCart');
+var btnCart = document.getElementById('btn-cart1');
+var btnCloseCart = document.getElementById('btnCloseCart');
 var btnRemoveProduto = document.querySelectorAll('.remove-product');
 var cartProduct = document.getElementById('cart');
 var valorTotalHtml = document.getElementById('card-total')
@@ -6,6 +9,13 @@ var btnFinalizarPedido = document.getElementById('btn-finalizarPedido')
 
 var cart = [];
 var valorTotal = 0;
+
+btnCart.addEventListener("click", () => {
+    modalCart.style.display = 'flex';
+})
+btnCloseCart.addEventListener("click", () => {
+    modalCart.style.display = 'none';
+})
 
 function renderCart() {
     cartProduct.innerHTML = ''
@@ -48,23 +58,26 @@ function renderCart() {
 
     valorTotalHtml.innerHTML = `R$ ${valorTotal}`
 }
-/* ADD PRODUTO AO CARRINHO */
-btnAddCart.forEach(button => {
-    button.addEventListener("click", () => {
-
-        /* === Coletando os dados do produto === */
-        const idProduto = Number(button.dataset.id);
-        const produto = produtos.find(item => item.id === idProduto);
-        produto.quantidade = 1
-        const verificação = cart.find(item => item.id === idProduto)
+function addProdutoCart(id) {
+    const idProduto = id;
+    const produto = produtos.find(item => item.id === idProduto)
+    produto.quantidade = 1
+    const verificação = cart.find(item => item.id === idProduto)
         if (produto === verificação) {
             window.alert(`você já adicionou este item ao carrinho`)
         } else {
             cart.push(produto);
             valorTotal = valorTotal + produto.price
         }
-        console.log(cart)
+
         renderCart();
+}
+/* ADD PRODUTO AO CARRINHO */
+btnAddCart.forEach(button => {
+    button.addEventListener("click", () => {
+        const idProduto = Number(button.dataset.id);
+
+        addProdutoCart(idProduto)
     })
 });
 
@@ -94,7 +107,6 @@ cartProduct.addEventListener('click', (event) => {
     renderCart();
 });
 btnFinalizarPedido.addEventListener('click', () => {
-    console.log('clicou')
     const numero = '5521992747081';
     let mensagem = `Gostaria de fazer um pedido \n\n`;
     cart.forEach((produto) => {
